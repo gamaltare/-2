@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب جديد - رمضان كريم 🌙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- EmailJS SDK - للإرسال الحقيقي -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1a472a;
+      --secondary: #d4af37;
+      --accent: #8b4513;
+      --light: #f8f5e6;
+      --dark: #2c1810;
+      --gradient: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+      --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .register-container {
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 90%;
+      padding: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .header h1 {
+      font-family: 'Amiri', serif;
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 0;
+      width: 100%;
+      height: 2px;
+      background: #ddd;
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      color: #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .step.active .step-number {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .step.completed .step-number {
+      background: var(--primary);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .file-input-btn {
+      display: inline-block;
+      padding: 1rem;
+      background: #f0f2f5;
+      border: 2px dashed #ddd;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .file-input-btn:hover {
+      border-color: var(--secondary);
+      background: #f8f9fa;
+    }
+
+    .file-input-wrapper input[type=file] {
+      position: absolute;
+      right: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .avatar-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 1rem auto;
+      object-fit: cover;
+      border: 4px solid var(--secondary);
+      display: none;
+    }
+
+    .avatar-preview.show {
+      display: block;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 71, 42, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .button-group .btn {
+      flex: 1;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+      animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .alert-info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .links a:hover {
+      color: var(--secondary);
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, .3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .verification-code {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .verification-code input {
+      width: 50px;
+      height: 60px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <div class="header">
+      <div class="header-icon">🌙</div>
+      <h1>إنشاء حساب جديد</h1>
+      <p>انضم إلى مجتمع رمضان كريم</p>
+    </div>
+
+    <!-- Steps Indicator -->
+    <div class="steps">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-label">المعلومات الشخصية</div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-label">معلومات الحساب</div>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Step 1: Personal Info -->
+    <div id="step1" class="form-section active">
+      <div class="input-row">
+        <div class="input-group">
+          <label for="firstName">الاسم الأول *</label>
+          <input type="text" id="firstName" required>
+        </div>
+        <div class="input-group">
+          <label for="lastName">اسم العائلة *</label>
+          <input type="text" id="lastName" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="username">اسم المستخدم *</label>
+        <input type="text" id="username" required placeholder="يُستخدم في المنصة">
+      </div>
+
+      <div class="input-group">
+        <label for="country">الدولة *</label>
+        <select id="country" required>
+          <option value="">-- اختر الدولة --</option>
+          <option value="مصر">مصر 🇪🇬</option>
+          <option value="السعودية">السعودية 🇸🇦</option>
+          <option value="الإمارات">الإمارات 🇦🇪</option>
+          <option value="الكويت">الكويت 🇰🇼</option>
+          <option value="قطر">قطر 🇶🇦</option>
+          <option value="البحرين">البحرين 🇧🇭</option>
+          <option value="عمان">عمان 🇴🇲</option>
+          <option value="الأردن">الأردن 🇯🇴</option>
+          <option value="فلسطين">فلسطين 🇵🇸</option>
+          <option value="لبنان">لبنان 🇱🇧</option>
+          <option value="سوريا">سوريا 🇸🇾</option>
+          <option value="العراق">العراق 🇮🇶</option>
+          <option value="اليمن">اليمن 🇾🇪</option>
+          <option value="المغرب">المغرب 🇲🇦</option>
+          <option value="الجزائر">الجزائر 🇩🇿</option>
+          <option value="تونس">تونس 🇹🇳</option>
+          <option value="ليبيا">ليبيا 🇱🇾</option>
+          <option value="السودان">السودان 🇸🇩</option>
+          <option value="أخرى">دولة أخرى 🌍</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" onclick="nextStep()">التالي ←</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Account Info -->
+    <div id="step2" class="form-section">
+      <div class="input-group">
+        <label for="email">البريد الإلكتروني (Gmail) *</label>
+        <input type="email" id="email" required placeholder="example@gmail.com">
+        <small style="color: #666;">سنرسل رسالة تأكيد على هذا البريد</small>
+      </div>
+
+      <div class="input-group">
+        <label for="phone">رقم الهاتف (اختياري)</label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX">
+        <small style="color: #666;">للتأكيد الإضافي (مصر: 01X)</small>
+      </div>
+
+      <div class="input-group">
+        <label for="password">كلمة المرور *</label>
+        <input type="password" id="password" required minlength="6">
+        <small style="color: #666;">يجب أن تكون 6 أحرف على الأقل</small>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">تأكيد كلمة المرور *</label>
+        <input type="password" id="confirmPassword" required>
+      </div>
+
+      <div class="input-group">
+        <label>الصورة الشخصية (اختياري)</label>
+        <div class="file-input-wrapper">
+          <div class="file-input-btn" id="fileLabel">
+            📷 اختر صورة
+          </div>
+          <input type="file" id="avatar" accept="image/*" onchange="previewAvatar()">
+        </div>
+        <img id="avatarPreview" class="avatar-preview">
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-secondary" onclick="prevStep()">→ السابق</button>
+        <button class="btn btn-primary" onclick="register()" id="registerBtn">إنشاء الحساب</button>
+      </div>
+    </div>
+
+    <div class="links">
+      <p>لديك حساب بالفعل؟ <a href="login.html">سجل الدخول</a></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="email-config.js"></script>
+  <script src="register.js"></script>
+</body>
+
+</html>
+

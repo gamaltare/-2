@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المصحف الإلكتروني</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-wrapper">
+        <div class="nav-content">
+          <div class="logo">🌙 رمضان كريم</div>
+
+          <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="index.html" onclick="return goToPage('home');"
+                >الرئيسية</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('about');"
+                >عن رمضان</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('quran');"
+                >القرآن</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('fullquran');"
+                >عن السور</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('completeMusha');"
+                >المصحف كامل</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('prayers');"
+                >الصلاة</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('prayerImages');"
+                >صور الصلاة</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('ahkam');"
+                >الأحكام</a
+              >
+            </li>
+            <li>
+              <a href="index.html" onclick="return goToPage('azkar');"
+                >الأذكار</a
+              >
+            </li>
+          </ul>
+
+          <div class="auth-section">
+            <div class="user-welcome" id="userWelcome">
+              <div class="user-profile">
+                <img src="" alt="User" class="user-avatar" id="userAvatar" />
+                <span id="userName"></span>
+              </div>
+              <button class="logout-btn" onclick="logout()">خروج</button>
+            </div>
+            <button class="auth-btn" id="authBtn" onclick="openLoginModal()">
+              دخول
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-decoration"></div>
+    <div class="container">
+      <div
+        style="
+          text-align: center;
+          margin-bottom: 3rem;
+          background: linear-gradient(135deg, #0f1a0f 0%, #1a2a1a 100%);
+          padding: 2.5rem;
+          border-radius: 15px;
+          border: 2px solid #d4af37;
+        "
+      >
+        <h1
+          style="
+            color: #d4af37;
+            font-size: 3rem;
+            margin: 0;
+            font-weight: 900;
+            font-family: &quot;Amiri&quot;, serif;
+            letter-spacing: 2px;
+          "
+        >
+          ✦ المصحف الشريف ✦
+        </h1>
+        <p
+          style="
+            color: #a89860;
+            margin: 1rem 0 0 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+          "
+        >
+          اقرأ القرآن الكريم بتنسيق مصحفي فاخر
+        </p>
+      </div>
+
+      <!-- اختيار السورة والتحكم -->
+      <div
+        class="controls"
+        style="
+          display: flex;
+          gap: 1.5rem;
+          justify-content: center;
+          margin-bottom: 3rem;
+          flex-wrap: wrap;
+          align-items: center;
+        "
+      >
+        <select
+          id="surahSelect"
+          style="
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 3px solid #d4af37;
+            background: linear-gradient(135deg, #0f1a0f 0%, #1a2a1a 100%);
+            color: #d4af37;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+          "
+        >
+          <option value="">-- اختر السورة --</option>
+        </select>
+        <button
+          onclick="previousSurah()"
+          style="
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #1a472a 0%, #0f2a15 100%);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+          "
+          onmouseover="
+            this.style.background =
+              'linear-gradient(135deg, #0f2a15 0%, #1a472a 100%)';
+            this.style.transform = 'translateY(-2px)';
+          "
+          onmouseout="
+            this.style.background =
+              'linear-gradient(135deg, #1a472a 0%, #0f2a15 100%)';
+            this.style.transform = 'translateY(0)';
+          "
+        >
+          ← السورة السابقة
+        </button>
+        <button
+          onclick="nextSurah()"
+          style="
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #1a472a 0%, #0f2a15 100%);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+          "
+          onmouseover="
+            this.style.background =
+              'linear-gradient(135deg, #0f2a15 0%, #1a472a 100%)';
+            this.style.transform = 'translateY(-2px)';
+          "
+          onmouseout="
+            this.style.background =
+              'linear-gradient(135deg, #1a472a 0%, #0f2a15 100%)';
+            this.style.transform = 'translateY(0)';
+          "
+        >
+          السورة التالية →
+        </button>
+      </div>
+
+      <!-- عرض السورة -->
+      <div
+        id="quranContainer"
+        class="quran-display"
+        style="
+          background: linear-gradient(135deg, #faf8f3 0%, #ede8df 100%);
+          padding: 4rem 3rem;
+          border-radius: 15px;
+          box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.18),
+            inset 0 1px 3px rgba(255, 255, 255, 0.5);
+          direction: rtl;
+          font-family: &quot;Amiri&quot;, &quot;Courier New&quot;, serif;
+          text-align: justify;
+          border: 2px solid #d4af37;
+        "
+      >
+        <p
+          class="placeholder"
+          style="color: #999; font-size: 1.1rem; text-align: center"
+        >
+          الرجاء اختيار سورة لعرضها
+        </p>
+      </div>
+    </div>
+    <footer>
+      <div>
+        <p>تم التطوير بكل الحب ❤️جمال طارق</p>
+      </div>
+    </footer>
+    <script src="javescript.js"></script>
+    <script src="mushaf-utils.js"></script>
+    <script>
+      // دالة للذهاب للصفحة الرئيسية مع تحديد الصفحة المطلوبة
+      function goToPage(pageName) {
+        // حفظ الصفحة المطلوبة في sessionStorage
+        sessionStorage.setItem("reqPage", pageName);
+        // الذهاب للصفحة الرئيسية
+        window.location.href = "index.html";
+        return false;
+      }
+
+      // تحميل السور عند فتح الصفحة
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(loadSurahsInMushaf, 500);
+      });
+    </script>
+  </body>
+</html>

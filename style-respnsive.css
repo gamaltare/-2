@@ -1,0 +1,1556 @@
+/* =====================================================
+   RESPONSIVE CSS - جميع أحجام الشاشات
+   موقع رمضان كريم
+   ===================================================== */
+
+/* =====================================================
+   1. EXTRA LARGE SCREENS - شاشات كبيرة جداً (1400px+)
+   ===================================================== */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1350px;
+    padding: 2rem;
+  }
+
+  .nav-container {
+    max-width: 1350px;
+  }
+
+  .community-layout,
+  .social-app {
+    max-width: 1380px;
+  }
+
+  .hero h1 {
+    font-size: 5rem;
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #surahList {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Professional Sidebar for large screens */
+  .professional-sidebar {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 71, 42, 0.95);
+    border-radius: 15px;
+    padding: 1.5rem;
+    min-width: 200px;
+    z-index: 998;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .professional-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .professional-nav-item {
+    margin: 0;
+  }
+
+  .professional-nav-link {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    justify-content: flex-start;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .professional-nav-link:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateX(-5px);
+  }
+}
+
+/* =====================================================
+   2. LARGE SCREENS - شاشات كبيرة (1200px - 1399px)
+   ===================================================== */
+@media (max-width: 1399px) and (min-width: 1200px) {
+  .container {
+    max-width: 1180px;
+  }
+
+  .community-layout {
+    grid-template-columns: 250px 1fr 280px;
+    gap: 1.5rem;
+  }
+
+  .social-app {
+    grid-template-columns: 260px 1fr 280px;
+    gap: 1.5rem;
+  }
+
+  #surahList {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =====================================================
+   3. MEDIUM-LARGE SCREENS - شاشات متوسطة-كبيرة (1024px - 1199px)
+   ===================================================== */
+@media (max-width: 1199px) {
+  /* Community Layout */
+  .community-layout {
+    grid-template-columns: 250px 1fr;
+    padding: 1.5rem;
+  }
+
+  .community-sidebar-right {
+    display: none;
+  }
+
+  /* Social App */
+  .social-app {
+    grid-template-columns: 250px 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Surah List */
+  #surahList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Sheikh Header */
+  .sheikh-header {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .sheikh-image {
+    width: 200px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Navbar */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 0.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    border-top: 2px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+
+  .nav-menu.active {
+    max-height: 500px;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: right;
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 0;
+  }
+
+  .nav-container {
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .logo-title {
+    font-size: 1.4rem;
+  }
+
+  .auth-section {
+    gap: 0.8rem;
+  }
+
+  /* Community Layout */
+  .community-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .community-sidebar-left,
+  .community-sidebar-right {
+    display: none;
+  }
+
+  /* Social App */
+  .social-app {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .social-sidebar {
+    display: block;
+    margin-bottom: 2rem;
+  }
+
+  /* Sidebar Professional */
+  .professional-sidebar {
+    position: fixed;
+    right: 10px;
+    top: auto;
+    bottom: 20px;
+    transform: none;
+    left: 10px;
+    min-width: auto;
+    padding: 1rem;
+    z-index: 998;
+    background: rgba(26, 71, 42, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .professional-nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .professional-nav-item {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 100px;
+  }
+
+  .professional-nav-link {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .professional-nav-link:hover {
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  /* Articles & Grid */
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Surah List */
+  #surahList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 2rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* =====================================================
+   4. TABLETS - شاشات التابلت (768px - 1023px)
+   ===================================================== */
+@media (max-width: 768px) {
+  /* Container */
+  .container {
+    padding: 1rem;
+  }
+
+  /* Navbar */
+  .nav-container {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo-icon {
+    font-size: 2rem;
+  }
+
+  .logo-title {
+    font-size: 1.2rem;
+  }
+
+  .logo-subtitle {
+    display: none;
+  }
+
+  .nav-menu {
+    top: 70px;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+
+  .auth-btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 3rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  .hero::before {
+    font-size: 12rem;
+    top: -4rem;
+    right: -4rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+  }
+
+  .section h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Ramadan Alert */
+  .ramadan-alert {
+    padding: 1.5rem;
+  }
+
+  .ramadan-alert h2 {
+    font-size: 2rem;
+  }
+
+  .ramadan-countdown-display {
+    font-size: 2rem;
+  }
+
+  .ramadan-message {
+    font-size: 1.1rem;
+  }
+
+  /* Counter Items */
+  .ramadan-counter {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .counter-item {
+    padding: 1.5rem 1rem;
+  }
+
+  .counter-item .number {
+    font-size: 2.5rem;
+  }
+
+  .counter-item .label {
+    font-size: 1rem;
+  }
+
+  /* Prayer Times */
+  .prayer-times {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .prayer-card {
+    padding: 1.2rem 1rem;
+  }
+
+  .prayer-card .name {
+    font-size: 1.2rem;
+  }
+
+  .prayer-card .time {
+    font-size: 1.8rem;
+  }
+
+  .countdown-timer {
+    font-size: 2rem;
+  }
+
+  /* Articles Grid */
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    padding: 1.5rem;
+  }
+
+  .article-card h3 {
+    font-size: 1.6rem;
+  }
+
+  /* Readers Grid */
+  .readers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Azkar Categories */
+  .azkar-categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .azkar-text {
+    font-size: 1.4rem;
+  }
+
+  .azkar-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Surah List */
+  .surah-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  #surahList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .surah-card.small {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+  }
+
+  /* Quran Text */
+  .quran-text {
+    font-size: 1.5rem;
+    padding: 1.5rem;
+    line-height: 2.5;
+  }
+
+  .quran-container {
+    padding: 2rem 1.5rem;
+  }
+
+  /* Ahkam */
+  .ahkam-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Prayer Images */
+  .prayer-images-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Auth Section */
+  .auth-section {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .auth-btn {
+    width: 30%;
+    text-align: center;
+  }
+
+  .user-welcome.show {
+    flex-direction: column;
+  }
+
+  /* Dev Modal */
+  .dev-content {
+    padding: 2rem 1.5rem;
+    max-width: 90%;
+  }
+
+  .dev-avatar {
+    width: 180px;
+    height: 230px;
+  }
+
+  .dev-content h2 {
+    font-size: 2rem;
+  }
+
+  /* Sheikh Section */
+  .sheikh-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .sheikh-image {
+    width: 100%;
+    height: auto;
+    max-width: 250px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .sheikh-name {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .surahs-list {
+    grid-template-columns: 1fr;
+  }
+
+  .surah-card-sheikh {
+    padding: 0.8rem;
+  }
+
+  .play-btn-sheikh {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .action-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sheikh-audio-player {
+    padding: 1.5rem;
+  }
+
+  /* Tasbih */
+  .tasbih-count {
+    font-size: 4rem;
+  }
+
+  .tasbih-text {
+    font-size: 2rem;
+  }
+
+  .tasbih-btn {
+    padding: 1.2rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  /* Community Section */
+  .community-layout {
+    padding: 0.75rem;
+  }
+
+  .community-stories-container {
+    padding: 0.25rem 0;
+  }
+
+  .community-story-avatar {
+    width: 55px;
+    height: 55px;
+  }
+
+  .community-create-post {
+    padding: 1rem;
+  }
+
+  .community-post-actions {
+    padding: 0.75rem 1rem;
+  }
+
+  .community-post-action-btn {
+    font-size: 1rem;
+  }
+
+  /* Post Cards */
+  .post-card {
+    border-radius: 12px;
+  }
+
+  .post-content {
+    font-size: 1rem;
+  }
+
+  /* Create Post Box */
+  .create-post-box {
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  /* Post Actions */
+  .post-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .attach-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  /* Stories */
+  .story-circle,
+  .story-circle-add {
+    width: 60px;
+    height: 60px;
+  }
+
+  .story-name {
+    font-size: 0.75rem;
+    max-width: 65px;
+  }
+
+  /* Daily Verse */
+  .verse-text {
+    font-size: 1.4rem;
+  }
+
+  /* Footer */
+  footer p {
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  /* Select */
+  select {
+    font-size: 16px;
+  }
+
+  /* Quran Display */
+  .quran-display {
+    font-size: 20px;
+    padding: 15px;
+  }
+
+  /* Video */
+  video {
+    height: auto;
+    border-radius: 10px;
+  }
+}
+
+/* =====================================================
+   5. MOBILE PHONES - الهواتف (480px - 767px)
+   ===================================================== */
+@media (max-width: 480px) {
+  /* Container */
+  .container {
+    padding: 0.75rem;
+  }
+
+  /* Navbar */
+  .nav-wrapper {
+    padding: 0 1rem;
+  }
+
+  .logo-icon {
+    font-size: 1.8rem;
+  }
+
+  .logo-title {
+    font-size: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .auth-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 2rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero::before {
+    font-size: 8rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+    padding-right: 1rem;
+  }
+
+  /* Counter */
+  .ramadan-counter {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .counter-item .number {
+    font-size: 2.2rem;
+  }
+
+  .counter-item .label {
+    font-size: 0.9rem;
+  }
+
+  /* Prayer Times */
+  .prayer-times {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .prayer-card {
+    padding: 1rem 0.8rem;
+  }
+
+  .prayer-card .name {
+    font-size: 1.1rem;
+  }
+
+  .prayer-card .time {
+    font-size: 1.6rem;
+  }
+
+  .prayer-card .prayer-countdown {
+    font-size: 0.85rem;
+  }
+
+  /* Countdown */
+  .countdown-timer {
+    font-size: 1.8rem;
+  }
+
+  .next-prayer-alert {
+    padding: 1.5rem 1rem;
+  }
+
+  /* Readers Grid */
+  .readers-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Azkar */
+  .azkar-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .azkar-category {
+    padding: 1.5rem;
+  }
+
+  .azkar-text {
+    font-size: 1.3rem;
+    padding: 1rem;
+  }
+
+  .azkar-controls {
+    gap: 1rem;
+  }
+
+  .zikr-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .counter-display {
+    font-size: 2rem;
+  }
+
+  /* Surah List */
+  .surah-list {
+    grid-template-columns: 1fr;
+  }
+
+  #surahList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .surah-card.small {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Quran Text */
+  .quran-text {
+    font-size: 1.3rem;
+    padding: 1rem;
+    line-height: 2.2;
+  }
+
+  .quran-controls {
+    gap: 1rem;
+  }
+
+  .quran-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Dev Modal */
+  .dev-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .dev-avatar {
+    width: 140px;
+    height: 180px;
+  }
+
+  .dev-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .dev-info {
+    font-size: 1rem;
+  }
+
+  .close-dev-modal {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  /* Modal */
+  .modal-content {
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+  }
+
+  .modal h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Sheikh */
+  .sheikh-info-card {
+    padding: 1.5rem;
+  }
+
+  .sheikh-name {
+    font-size: 1.5rem;
+  }
+
+  .surah-card-sheikh {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  .surah-number-badge {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    margin: 0 auto;
+  }
+
+  .surahs-list {
+    gap: 0.8rem;
+  }
+
+  .play-btn-sheikh {
+    width: 100%;
+    text-align: center;
+  }
+
+  .action-btn {
+    width: 100%;
+    text-align: center;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Tasbih */
+  .tasbih-count {
+    font-size: 3.5rem;
+  }
+
+  .tasbih-text {
+    font-size: 1.6rem;
+  }
+
+  .tasbih-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tasbih-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  .tasbih-btn.main {
+    font-size: 1.3rem;
+  }
+
+  .tasbih-custom input {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  /* Community Posts */
+  .community-post-card {
+    margin: 10px 0;
+    border-radius: 10px;
+  }
+
+  .community-post-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .community-post-content {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .community-post-text {
+    font-size: 0.95rem;
+  }
+
+  /* Story */
+  .story-circle,
+  .story-circle-add {
+    width: 55px;
+    height: 55px;
+  }
+
+  .story-name {
+    font-size: 0.7rem;
+    max-width: 58px;
+  }
+
+  .stories-wrapper {
+    padding: 0.75rem;
+  }
+
+  /* Post Box */
+  .create-post-box {
+    padding: 0.75rem;
+  }
+
+  .post-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions-left {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .attach-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .post-btn,
+  .publish-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Verse */
+  .verse-text,
+  .daily-verse-card .verse-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+
+  /* OTP */
+  .otp-input {
+    width: 38px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  /* Community Comment */
+  .community-comment-input-area {
+    gap: 0.3rem;
+  }
+
+  /* Footer */
+  footer p {
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+/* =====================================================
+   6. SMALL PHONES - الهواتف الصغيرة (max 360px)
+   ===================================================== */
+@media (max-width: 360px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .section h2 {
+    font-size: 1.3rem;
+  }
+
+  .ramadan-counter,
+  .prayer-times {
+    grid-template-columns: 1fr;
+  }
+
+  .counter-item .number {
+    font-size: 2rem;
+  }
+
+  .prayer-card .time {
+    font-size: 1.4rem;
+  }
+
+  #surahList {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-container {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .logo-title {
+    font-size: 0.9rem;
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .dev-avatar {
+    width: 120px;
+    height: 155px;
+  }
+
+  .tasbih-count {
+    font-size: 3rem;
+  }
+
+  .quran-text {
+    font-size: 1.1rem;
+  }
+
+  .community-post-action-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem;
+  }
+
+  .otp-input {
+    width: 34px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .story-circle,
+  .story-circle-add {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* =====================================================
+   7. LANDSCAPE MODE - الهواتف الأفقية
+   ===================================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .navbar {
+    position: sticky;
+  }
+
+  .hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .dev-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .dev-avatar {
+    width: 100px;
+    height: 120px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .nav-menu {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .professional-sidebar {
+    display: none;
+  }
+}
+
+/* =====================================================
+   8. PRINT STYLES - للطباعة
+   ===================================================== */
+@media print {
+  .navbar,
+  .menu-toggle,
+  .auth-section,
+  .professional-sidebar,
+  .footer {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .section {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+
+  .hero {
+    background: #1a472a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* =====================================================
+   9. TOUCH IMPROVEMENTS - تحسينات اللمس
+   ===================================================== */
+@media (hover: none) and (pointer: coarse) {
+  .nav-link:hover,
+  .article-card:hover,
+  .reader-card:hover,
+  .prayer-card:hover,
+  .surah-card:hover,
+  .azkar-category:hover,
+  .counter-item:hover,
+  .section:hover,
+  .post-card:hover {
+    transform: none;
+    box-shadow: inherit;
+  }
+
+  .auth-btn,
+  .modal-btn,
+  .close-dev-modal,
+  .zikr-btn,
+  .quran-btn,
+  .back-btn,
+  .tasbih-btn,
+  .post-btn,
+  .publish-btn,
+  .play-btn-sheikh {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .nav-link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .professional-nav-link {
+    min-height: 44px;
+  }
+
+  /* Prevent double-tap zoom on buttons */
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+/* =====================================================
+   10. DARK MODE SUPPORT (Optional)
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   11. COMMUNITY SECTION IMPROVEMENTS - تحسينات قسم المجتمع
+   ===================================================== */
+
+/* Community Layout for all screens */
+@media (max-width: 1024px) {
+  .community-layout {
+    grid-template-columns: 1fr !important;
+    padding: 1rem;
+  }
+  
+  .community-sidebar-left,
+  .community-sidebar-right {
+    display: none !important;
+  }
+  
+  .community-feed {
+    max-width: 100%;
+  }
+}
+
+/* Community Posts for tablets */
+@media (max-width: 768px) {
+  .community-post-card {
+    margin: 8px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .community-post-header {
+    padding: 1rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .community-post-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .community-post-content {
+    padding: 0 1rem 1rem;
+  }
+  
+  .community-post-text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  .community-post-actions {
+    padding: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .community-post-action-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    min-height: 40px;
+  }
+}
+
+/* Create Post Box for tablets */
+@media (max-width: 768px) {
+  .create-post-box {
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .create-post-header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  
+  .post-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .post-input-area {
+    flex: 1;
+    min-height: 80px;
+    font-size: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+  }
+  
+  .post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 0 0;
+  }
+  
+  .actions-left {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .attach-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .attach-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+/* Daily Verse Card for tablets */
+@media (max-width: 768px) {
+  .daily-verse-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .verse-text {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  
+  .verse-ref {
+    font-size: 1rem;
+    color: #666;
+  }
+}
+
+/* Community Posts for mobile */
+@media (max-width: 480px) {
+  .community-post-card {
+    margin: 6px 0;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .community-post-header {
+    padding: 0.75rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .community-post-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .community-post-content {
+    padding: 0 0.75rem 0.75rem;
+  }
+  
+  .community-post-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  .community-post-actions {
+    padding: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  
+  .community-post-action-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    min-height: 36px;
+  }
+}
+
+/* Create Post Box for mobile */
+@media (max-width: 480px) {
+  .create-post-box {
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  
+  .create-post-header {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .post-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .post-input-area {
+    min-height: 60px;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+  }
+  
+  .post-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.75rem 0 0;
+  }
+  
+  .actions-left {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .attach-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    min-height: 40px;
+    border-radius: 6px;
+  }
+  
+  .post-btn,
+  .publish-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+}
+
+/* Daily Verse for mobile */
+@media (max-width: 480px) {
+  .daily-verse-card {
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  
+  .verse-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    padding: 0.5rem;
+  }
+}
+
+/* Upload Preview for mobile */
+@media (max-width: 480px) {
+  #communityUploadPreview {
+    margin: 0.75rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  #communityImagePreview,
+  #communityVideoPreview {
+    max-height: 250px;
+    border-radius: 8px;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Login Prompt for mobile */
+@media (max-width: 480px) {
+  .login-prompt {
+    margin-bottom: 1rem;
+  }
+  
+  .login-prompt div {
+    padding: 1.5rem;
+    border-radius: 10px;
+  }
+  
+  .login-prompt h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .login-prompt p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  
+  .login-prompt button {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small phones adjustments */
+@media (max-width: 360px) {
+  .community-post-action-btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    min-height: 32px;
+  }
+  
+  .attach-btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.6rem;
+    min-height: 36px;
+  }
+  
+  .verse-text {
+    font-size: 1.1rem;
+  }
+}
